@@ -1,25 +1,37 @@
 {
-	"name": "well-known-tech-stack-inspector",
-	"version": "0.1.0",
-	"private": true,
-	"type": "module",
-	"scripts": {
-		"dev": "node scripts/build.js --watch",
-		"build": "node scripts/build.js",
-		"clean": "rimraf dist",
-		"zip": "node scripts/zip.js",
-		"lint": "biome check ."
-	},
-	"devDependencies": {
-		"@biomejs/biome": "^1.9.4",
-		"@types/chrome": "^0.0.302",
-		"@types/node": "^22.7.4",
-		"esbuild": "^0.24.0",
-		"rimraf": "^6.0.1",
-		"tiny-glob": "^0.2.9",
-		"zip-a-folder": "^3.1.7"
-	},
-	"engines": {
-		"node": ">=20.0.0"
-	}
+  "name": "well-known-tech-stack-inspector",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/build.js --watch",
+    "build": "node scripts/build.js",
+    "clean": "rimraf dist",
+    "zip": "node scripts/zip.js",
+    "lint": "eslint .",
+    "fmt": "prettier --write .",
+    "check-fmt": "prettier --check ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@types/chrome": "^0.0.302",
+    "@types/node": "^22.7.4",
+    "@typescript-eslint/eslint-plugin": "^8.46.2",
+    "@typescript-eslint/parser": "^8.46.2",
+    "@typescript-eslint/typescript-estree": "^8.46.2",
+    "@typescript-eslint/utils": "^8.46.2",
+    "esbuild": "^0.24.0",
+    "eslint": "^9.39.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-unused-imports": "^4.3.0",
+    "globals": "^16.5.0",
+    "prettier": "^3.6.2",
+    "rimraf": "^6.0.1",
+    "tiny-glob": "^0.2.9",
+    "zip-a-folder": "^3.1.7"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
 }
