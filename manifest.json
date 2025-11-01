@@ -1,0 +1,39 @@
+{
+    "manifest_version": 3,
+    "name": "Well-Known & Tech Stack Inspector",
+    "description": "Show /.well-known resources, robots.txt, security.txt, llms.txt, sitemap discovery + detect front/back-end stacks and page metadata.",
+    "version": "0.1.0",
+    "action": {
+        "default_title": "Inspect",
+        "default_popup": "popup.html"
+    },
+    "permissions": [
+        "storage",
+        "scripting",
+        "activeTab"
+    ],
+    "host_permissions": [
+        "<all_urls>"
+    ],
+    "background": {
+        "service_worker": "background.js",
+        "type": "module"
+    },
+    "icons": {
+        "16": "icons/icon16.png",
+        "48": "icons/icon48.png",
+        "128": "icons/icon128.png"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "run_at": "document_end"
+        }
+    ],
+    "options_page": "options.html"
+}

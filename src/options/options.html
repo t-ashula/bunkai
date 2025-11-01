@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <title>Inspector Options</title>
+    <style>
+        body {
+            font: 14px/1.4 system-ui, sans-serif;
+            padding: 16px
+        }
+
+        label {
+            display: block;
+            margin: 8px 0
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Options</h1>
+    <label>Well‑Known cache TTL (minutes) <input id="ttl" type="number" min="1" value="1440" /></label>
+    <button id="save">Save</button>
+    <p id="status"></p>
+    <script type="module" src="./options.js"></script>
+</body>
+
+</html>

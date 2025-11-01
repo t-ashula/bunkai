@@ -1,0 +1,111 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Inspector</title>
+    <style>
+        body {
+            font: 13px/1.4 -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif;
+            margin: 0;
+        }
+
+        header {
+            padding: 8px 12px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        main {
+            padding: 12px;
+            width: 380px;
+            max-width: 380px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+        }
+
+        button {
+            border: 1px solid #e5e7eb;
+            padding: 6px 10px;
+            border-radius: 8px;
+            background: #fff;
+            cursor: pointer;
+        }
+
+        button.active {
+            background: #f3f4f6;
+        }
+
+        pre {
+            background: #f9fafb;
+            padding: 8px;
+            border-radius: 8px;
+            overflow: auto;
+        }
+
+        .kv {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 6px 10px;
+        }
+
+        .muted {
+            color: #6b7280;
+        }
+
+        /* ▼ 追加: ローディング表示 */
+        .loading-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #6b7280;
+            padding: 8px 0;
+        }
+
+        .spinner {
+            width: 18px;
+            height: 18px;
+            border: 2px solid #e5e7eb;
+            border-top-color: #6b7280;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ▲ 追加 */
+    </style>
+</head>
+
+<body>
+    <header>
+        <strong>Inspector</strong>
+        <span id="origin" class="muted"></span>
+        <div style="flex:1"></div>
+        <button id="refresh">Refresh</button>
+        <button id="clear">Clear Cache</button>
+    </header>
+    <main>
+        <nav class="tabs">
+            <button data-tab="resources" class="active">Well-Known</button>
+            <button data-tab="tech">Tech Stack</button>
+            <button data-tab="meta">Meta</button>
+        </nav>
+        <section id="panel-resources"></section>
+        <section id="panel-tech" style="display:none"></section>
+        <section id="panel-meta" style="display:none"></section>
+    </main>
+    <script type="module" src="./popup.js"></script>
+</body>
+
+</html>
