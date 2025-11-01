@@ -1,50 +1,36 @@
-import type { MetaReport, TechStackReport } from "./lib/types";
+import { runDetectors } from "./lib/detectors";
 import { extractMeta } from "./lib/meta";
-import { detectFrontend } from "./lib/detectors/frontend";
-import { detectBackend } from "./lib/detectors/backend";
-import { detectCms } from "./lib/detectors/cms";
-
-function buildTechReport(): TechStackReport {
-  const hints: string[] = [];
-  const frontend = detectFrontend(window, document, hints);
-  const backend = detectBackend(document, hints);
-  const cms = detectCms(document, hints);
-  return { frontend, backend, cms, hints };
-}
+import type { MetaReport } from "./lib/types";
 
 function makeSnapshot() {
-  const meta: MetaReport = extractMeta(document);
-  const tech: TechStackReport = buildTechReport();
-  return {
-    type: "CONTENT_SNAPSHOT",
-    url: location.href,
-    origin: location.origin,
-    meta,
-    tech,
-  };
+	const meta: MetaReport = extractMeta(document);
+	const tech = runDetectors(window, document);
+	return {
+		type: "CONTENT_SNAPSHOT",
+		url: location.href,
+		origin: location.origin,
+		meta,
+		tech,
+	};
 }
 
 function sendContentSnapshot() {
-  chrome.runtime.sendMessage(makeSnapshot());
+	chrome.runtime.sendMessage(makeSnapshot());
 }
 
-// popup からの要求（REQUEST_SNAPSHOT / PING）に応答
-chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
-  if (msg?.type === "REQUEST_SNAPSHOT" || msg?.type === "PING") {
-    try {
-      chrome.runtime.sendMessage(makeSnapshot());
-    } catch {}
-    sendResponse?.({ ok: true });
-    return true;
-  }
+chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
+	if (msg?.type === "REQUEST_SNAPSHOT" || msg?.type === "PING") {
+		chrome.runtime.sendMessage(makeSnapshot());
+		sendResponse?.({ ok: true });
+		return true;
+	}
 });
 
-// 初回ロード時も送信
 if (
-  document.readyState === "complete" ||
-  document.readyState === "interactive"
+	document.readyState === "complete" ||
+	document.readyState === "interactive"
 ) {
-  sendContentSnapshot();
+	sendContentSnapshot();
 } else {
-  window.addEventListener("DOMContentLoaded", sendContentSnapshot);
+	window.addEventListener("DOMContentLoaded", sendContentSnapshot);
 }
